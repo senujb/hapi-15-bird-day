@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Georgia", serif;
+  background: #0b0b0b;
+  color: #eaeaea;
+}
+
+section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+.content {
+  max-width: 650px;
+  font-size: 1.6em;
+  line-height: 1.7;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1.2s ease;
+}
+
+.content.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.small {
+  font-size: 1.1em;
+  opacity: 0.7;
+}
+
+.highlight {
+  color: #ff6f91;
+}
+
+.final {
+  font-size: 2em;
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<section>
+  <div class="content">
+    I don’t know how many birthdays  <br>
+    I’ll get to celebrate with you.
+  </div>
+</section>
+
+<section>
+  <div class="content">
+    But I know this one mattered.  
+    <br><br>
+    Because <span class="highlight">u</span> matter.
+  </div>
+</section>
+
+<section>
+  <div class="content">
+    ur not just someone I love.
+    <br><br>
+    ur the person who makes everyday feel safe.
+  </div>
+</section>
+
+<section>
+  <div class="content">
+    The way u laugh without trying.
+    <br>
+    The way u care without asking.
+    <br>
+    The way u exist.
+  </div>
+</section>
+
+<section>
+  <div class="content">
+    luving u doesn’t feel loud.
+    <br><br>
+    it feels like home.
+  </div>
+</section>
+
+<section>
+  <div class="content">
+    So if today reminds u of anything,
+    <br><br>
+    let it remind u of this:
+  </div>
+</section>
+
+<section>
+  <div class="content final">
+U dont enter a room loudly,<br>
+But everything changes when ur there.<br>
+The air feels calmer.<br>
+Like it finally knows what its supposed to be.<br><br>
+
+U laugh in a way<br>
+that doesnt ask for attention,<br>
+and somehow that makes it impossible<br>
+not to notice.<br><br>
+
+There are a thousand things<br>
+I could say I love about u,<br>
+but most of them live in moments<br>
+the way time slows when u smile,<br>
+the way ordinary days<br>
+feel less heavy when ur part of them.<br><br>
+
+U dont try to be perfect.<br>
+Ur just real.<br>
+And somehow, thats better<br>
+than anything I couldve imagined.<br><br>
+
+If the world ever forgets<br>
+how kind someone can be,<br>
+I hope it looks at you<br>
+and remembers.<br><br>
+
+And if u ever forget<br>
+how loved u are,<br>
+I hope u remember this:<br><br>
+
+There is someone<br>
+who chooses u<br>
+without hesitation,<br>
+again and again.    <br><br>
+    happy birthday babi❤️
+    <br><br>
+    <span class="small">— always urs, senuj</span>
+  </div>
+</section>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll(".content").forEach(el => observer.observe(el));
+</script>
+<section>
+  <div class="content show" style="text-align:center;">
+    <p class="small">Before u go… catch as many hearts as u can ❤️</p>
+
+    <div id="gameBox"
+         style="width:300px;height:400px;
+                background:#111;
+                border-radius:16px;
+                margin:20px auto;
+                position:relative;
+                overflow:hidden;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                color:#eaeaea;
+                font-family:Georgia,serif;">
+      <button id="startBtn"
+              style="padding:12px 24px;
+                     border:none;
+                     border-radius:20px;
+                     background:#ff6f91;
+                     color:white;
+                     font-size:16px;
+                     cursor:pointer;">
+        Start Game
+      </button>
+    </div>
+
+    <p class="small" id="scoreText">Score: 0</p>
+    <p class="small" id="timeText">Time: 20</p>
+  </div>
+</section>
+
+<script>
+let score = 0;
+let time = 20;
+let playing = false;
+let heartInterval = null;
+let timer = null;
+
+const box = document.getElementById("gameBox");
+const scoreText = document.getElementById("scoreText");
+const timeText = document.getElementById("timeText");
+const startBtn = document.getElementById("startBtn");
+
+function spawnHeart() {
+  if (!playing) return;
+
+  const heart = document.createElement("div");
+  heart.textContent = "❤️";
+  heart.style.position = "absolute";
+  heart.style.fontSize = "24px";
+  heart.style.cursor = "pointer";
+
+  heart.style.left = Math.random() * 260 + "px";
+  heart.style.top = Math.random() * 360 + "px";
+
+  heart.onclick = () => {
+    score++;
+    scoreText.textContent = "Score: " + score;
+    heart.remove();
+  };
+
+  box.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 1200);
+}
+
+function startGame() {
+  score = 0;
+  time = 20;
+  playing = true;
+
+  scoreText.textContent = "Score: 0";
+  timeText.textContent = "Time: 20";
+  box.innerHTML = "";
+
+  heartInterval = setInterval(spawnHeart, 600);
+
+  timer = setInterval(() => {
+    time--;
+    timeText.textContent = "Time: " + time;
+
+    if (time <= 0) endGame();
+  }, 1000);
+}
+
+function endGame() {
+  playing = false;
+  clearInterval(timer);
+  clearInterval(heartInterval);
+
+  box.innerHTML = `
+    <div style="padding:40px;">
+      <p>u caught ${score} hearts. gud job babi :)</p>
+      <p>plus one for mine :) ❤️</p>
+      <button onclick="startGame()"
+        style="margin-top:20px;
+               padding:10px 20px;
+               border:none;
+               border-radius:16px;
+               background:#ff6f91;
+               color:white;
+               cursor:pointer;">
+        Play Again
+      </button>
+    </div>
+  `;
+}
+
+startBtn.onclick = startGame;
+</script>
+
+
+</body>
+</html>
